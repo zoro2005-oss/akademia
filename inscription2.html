@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription | Akademia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004643;
+            --primary-light: #0a5f5a;
+            --mint: #7fd1c8;
+            --text: #0f2b29;
+            --muted: #5f7a77;
+            --border: #dde6e4;
+            --field: #f4f7f6;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #fff;
+            color: var(--text);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        .register-page {
+            display: grid;
+            grid-template-columns: minmax(350px, 42%) minmax(0, 58%);
+            min-height: 100vh;
+        }
+
+        .register-visual {
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3.25rem 3.5rem;
+            background:linear-gradient(135deg, oklch(0.25 0.045 162), oklch(0.42 0.09 162) 60%, oklch(0.55 0.11 140));
+            color: #fff;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        .glow-a {
+            top: -140px;
+            right: -120px;
+            width: 460px;
+            height: 460px;
+            background: rgba(10, 95, 90, .55);
+        }
+
+        .glow-b {
+            bottom: -160px;
+            left: -100px;
+            width: 380px;
+            height: 380px;
+            background: rgba(0, 70, 67, .45);
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            align-self: flex-start;
+            padding: .75rem 1.35rem;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+            color: var(--primary);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-decoration: none;
+        }
+
+        .visual-body {
+            position: relative;
+            z-index: 1;
+            max-width: 31rem;
+            margin: 2.5rem 0;
+        }
+
+        .visual-title {
+            margin: 0 0 1.35rem;
+            font-size: clamp(2rem, 3.1vw, 2.9rem);
+            line-height: 1.12;
+            letter-spacing: -.02em;
+        }
+
+        .visual-title span {
+            color: var(--mint);
+        }
+
+        .visual-lead {
+            margin: 0 0 2rem;
+            color: rgba(255, 255, 255, .72);
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+
+        .benefits {
+            display: grid;
+            gap: .95rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .benefits li {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            color: rgba(255, 255, 255, .9);
+            font-size: .97rem;
+        }
+
+        .benefits li::before {
+            width: 22px;
+            height: 22px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: #0a5f5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat;
+            box-shadow: 0 0 0 4px rgba(127, 209, 200, .18);
+            content: "";
+        }
+
+        .visual-foot {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: rgba(255, 255, 255, .45);
+            font-size: .82rem;
+        }
+
+        .register-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            background: #fff;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 38rem;
+        }
+
+        .step-label {
+            margin: 0 0 .45rem;
+            color: var(--primary);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .register-heading {
+            margin: 0 0 .55rem;
+            font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+            letter-spacing: -.02em;
+        }
+
+        .register-sub {
+            margin: 0 0 1.25rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: .45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .step {
+            position: relative;
+            height: 5px;
+            border-radius: 999px;
+            background: #e7efed;
+        }
+
+        .step.active,
+        .step.done {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .field.full { grid-column: 1 / -1; }
+        .field { min-width: 0; }
+
+        .label {
+            display: block;
+            margin-bottom: .45rem;
+            color: var(--text);
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .label span { color: #b42318; }
+
+        .input {
+            width: 100%;
+            height: 46px;
+            padding: 0 .95rem;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            background: var(--field);
+            color: var(--text);
+            font: inherit;
+            transition: .15s ease;
+        }
+
+        .input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 70, 67, .12);
+        }
+
+        .input::placeholder { color: #94a3a0; }
+
+        .hint {
+            margin-top: .35rem;
+            color: var(--muted);
+            font-size: .75rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #edf1f0;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: .75rem 1.25rem;
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+            background: #fff;
+            color: var(--primary);
+            font: inherit;
+            font-size: .92rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            border-color: var(--primary);
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            box-shadow: 0 12px 26px rgba(0, 70, 67, .22);
+            color: #fff;
+        }
+
+        .button-primary:hover { transform: translateY(-1px); }
+        [hidden] { display: none !important; }
+
+        @media (max-width: 991.98px) {
+            .register-page { grid-template-columns: 1fr; }
+            .register-visual {
+                min-height: 280px;
+                padding: 2rem 1.5rem;
+            }
+            .visual-body { margin: 1.5rem 0 .5rem; }
+            .benefits { display: none; }
+            .register-main { padding: 2rem 1.25rem 3rem; }
+        }
+
+        @media (max-width: 575.98px) {
+            .register-visual { min-height: 240px; }
+            .visual-lead { display: none; }
+            .visual-title { font-size: 1.75rem; }
+            .visual-foot { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .actions { flex-direction: column-reverse; }
+            .button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="register-page">
+    <aside class="register-visual">
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+        <a href="accueil.html" class="brand">Akademia</a>
+        <div class="visual-body">
+            <h1 class="visual-title">Créez votre espace.<br><span>Gérez sans limites.</span></h1>
+            <p class="visual-lead">Centralisez les inscriptions, les apprenants, les paiements et les documents de votre centre.</p>
+            <ul class="benefits">
+                <li>Mise en place en quelques minutes</li>
+                <li>Suivi complet des apprenants</li>
+                <li>Paiements et reçus en FCFA</li>
+                <li>Essai gratuit de 30 jours</li>
+            </ul>
+        </div>
+        <p class="visual-foot">&copy; 2026 Akademia</p>
+    </aside>
+
+    <main class="register-main">
+        <div class="register-card">
+            <p class="step-label" id="stepLabel">Étape 1 sur 4</p>
+            <h2 class="register-heading" id="stepTitle">Informations du centre</h2>
+            <p class="register-sub" id="stepSub">Identifiez votre structure. Ces informations apparaîtront sur vos documents officiels.</p>
+
+            <div class="stepper" aria-label="Progression de l'inscription">
+                <span class="step active"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+            </div>
+
+            <form method="post" action="site/centre/centre-dashboard.php" id="registerForm">
+                <div class="form-step" data-step="1">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label class="label" for="name">Nom du centre <span>*</span></label>
+                            <input class="input" id="name" name="name" required placeholder="Ex. Centre Excellence">
+                        </div>
+                        <div class="field">
+                            <label class="label" for="registration_number">Numéro d'agrément</label>
+                            <input class="input" id="registration_number" name="registration_number" placeholder="Numéro officiel">
+                        </div>
+                        <div class="field">
+                            <label class="label" for="email">E-mail <span>*</span></label>
+                            <input class="input" type="email" id="email" name="email" required placeholder="contact@centre.com">
+                        </div>
+                        <div class="field">
+                            <label class="label" for="phone">Téléphone <span>*</span></label>
+                            <input class="input" type="tel" id="phone" name="phone" required placeholder="+221 77 000 00 00">
+                        </div>
+                        <div class="field">
+                            <label class="label" for="city">Ville <span>*</span></label>
+                            <input class="input" id="city" name="city" required>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="country">Pays <span>*</span></label>
+                            <input class="input" id="country" name="country" required value="Sénégal">
+                        </div>
+                        <div class="field full">
+                            <label class="label" for="address">Adresse complète <span>*</span></label>
+                            <input class="input" id="address" name="address" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="2" hidden>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label class="label" for="logo">Logo du centre</label>
+                            <input class="input" type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml">
+                            <div class="hint">PNG, JPG ou SVG — 2 Mo maximum.</div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="primary_color">Couleur principale</label>
+                            <input class="input" type="color" id="primary_color" name="primary_color" value="#004643">
+                        </div>
+                        <div class="field">
+                            <label class="label" for="secondary_color">Couleur secondaire</label>
+                            <input class="input" type="color" id="secondary_color" name="secondary_color" value="#fafafa">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="3" hidden>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label class="label" for="director_email">E-mail de connexion <span>*</span></label>
+                            <input class="input" type="email" id="director_email" name="director_email" required autocomplete="username" readonly>
+                            <div class="hint">L’e-mail saisi à l’étape 1 sera utilisé pour la connexion.</div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="password">Mot de passe <span>*</span></label>
+                            <input class="input" type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+                            <div class="hint">8 caractères minimum.</div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="password_confirmation">Confirmer <span>*</span></label>
+                            <input class="input" type="password" id="password_confirmation" name="password_confirmation" required autocomplete="new-password">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="4" hidden>
+                    <p>Votre inscription est presque terminée. Vérifiez les informations saisies, puis acceptez les conditions pour créer votre centre.</p>
+                    <label class="label">
+                        <input type="checkbox" name="accept_terms" required>
+                        J'accepte les conditions générales d'utilisation et la politique de confidentialité.
+                    </label>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="button" id="previousButton">Retour</button>
+                    <button type="button" class="button button-primary" id="nextButton">Continuer</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    var currentStep = 1;
+    var totalSteps = 4;
+    var titles = [
+        'Informations du centre',
+        'Identité visuelle',
+        'Compte directeur',
+        'Récapitulatif'
+    ];
+    var subtitles = [
+        'Identifiez votre structure. Ces informations apparaîtront sur vos documents officiels.',
+        'Personnalisez l’apparence de votre espace et de vos documents.',
+        'L’e-mail du centre servira également d’identifiant de connexion.',
+        'Vérifiez les informations avant de créer votre espace.'
+    ];
+
+    var centerEmail = document.getElementById('email');
+    var directorEmail = document.getElementById('director_email');
+    function syncDirectorEmail() {
+        directorEmail.value = centerEmail.value;
+    }
+    centerEmail.addEventListener('input', syncDirectorEmail);
+    syncDirectorEmail();
+
+    function showStep(step) {
+        currentStep = step;
+        document.querySelectorAll('.form-step').forEach(function (panel) {
+            panel.hidden = Number(panel.dataset.step) !== step;
+        });
+        document.querySelectorAll('.step').forEach(function (bar, index) {
+            bar.classList.toggle('done', index + 1 < step);
+            bar.classList.toggle('active', index + 1 === step);
+        });
+        document.getElementById('stepLabel').textContent = 'Étape ' + step + ' sur ' + totalSteps;
+        document.getElementById('stepTitle').textContent = titles[step - 1];
+        document.getElementById('stepSub').textContent = subtitles[step - 1];
+        document.getElementById('previousButton').textContent = step === 1 ? 'Retour' : 'Précédent';
+        document.getElementById('nextButton').textContent = step === totalSteps ? 'Créer mon centre' : 'Continuer';
+    }
+
+    document.getElementById('previousButton').addEventListener('click', function () {
+        if (currentStep === 1) {
+            window.location.href = '/';
+            return;
+        }
+        showStep(currentStep - 1);
+    });
+
+    document.getElementById('nextButton').addEventListener('click', function () {
+        var panel = document.querySelector('.form-step[data-step="' + currentStep + '"]');
+        var fields = panel.querySelectorAll('input');
+        for (var i = 0; i < fields.length; i++) {
+            if (!fields[i].reportValidity()) return;
+        }
+
+        if (currentStep === totalSteps) {
+            document.getElementById('registerForm').submit();
+            return;
+        }
+        showStep(currentStep + 1);
+    });
+</script>
+</body>
+</html>

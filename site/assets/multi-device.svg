@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" fill="none">
+  <defs>
+    <filter id="shadow" x="0" y="0" width="840" height="520" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="163" y="43" width="520" height="358" rx="22" fill="#10382C"/>
+    <rect x="176" y="56" width="494" height="332" rx="10" fill="#F6F8F5"/>
+    <path d="M186 56h102v332H186a10 10 0 0 1-10-10V66a10 10 0 0 1 10-10Z" fill="#174B39"/>
+    <circle cx="203" cy="79" r="8" fill="#E9A03E"/>
+    <path d="M218 76h48M218 83h33" stroke="#E8F0E9" stroke-linecap="round" stroke-width="3"/>
+    <rect x="193" y="108" width="73" height="7" rx="3.5" fill="#E8F0E9" opacity=".8"/>
+    <rect x="193" y="133" width="56" height="6" rx="3" fill="#D9E7DC" opacity=".62"/>
+    <rect x="193" y="154" width="67" height="6" rx="3" fill="#D9E7DC" opacity=".62"/>
+    <rect x="193" y="175" width="47" height="6" rx="3" fill="#D9E7DC" opacity=".62"/>
+    <rect x="193" y="196" width="61" height="6" rx="3" fill="#D9E7DC" opacity=".62"/>
+    <rect x="193" y="217" width="53" height="6" rx="3" fill="#D9E7DC" opacity=".62"/>
+    <rect x="193" y="238" width="70" height="29" rx="8" fill="#E9A03E"/>
+    <circle cx="205" cy="252" r="4" fill="#174B39"/>
+    <rect x="215" y="249" width="39" height="6" rx="3" fill="#174B39"/>
+
+    <path d="M288 56h372a10 10 0 0 1 10 10v35H288V56Z" fill="#fff"/>
+    <circle cx="306" cy="78" r="4" fill="#D5DED7"/>
+    <rect x="320" y="74" width="112" height="8" rx="4" fill="#DCE4DD"/>
+    <rect x="573" y="70" width="76" height="17" rx="8.5" fill="#EDF2ED"/>
+    <circle cx="640" cy="78.5" r="6" fill="#E9A03E"/>
+    <text x="309" y="128" fill="#183B2E" font-family="Arial, sans-serif" font-size="15" font-weight="700">Tableau de bord</text>
+    <text x="309" y="144" fill="#7B8A7F" font-family="Arial, sans-serif" font-size="8">Vue generale de votre centre</text>
+
+    <rect x="309" y="157" width="78" height="48" rx="7" fill="#fff"/>
+    <rect x="320" y="167" width="27" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="320" y="179" width="42" height="11" rx="4" fill="#174B39"/>
+    <circle cx="374" cy="177" r="6" fill="#EAF3E7"/>
+    <path d="m371 177 2 2 4-5" stroke="#4F9862" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+
+    <rect x="395" y="157" width="78" height="48" rx="7" fill="#fff"/>
+    <rect x="406" y="167" width="31" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="406" y="179" width="38" height="11" rx="4" fill="#174B39"/>
+    <circle cx="460" cy="177" r="6" fill="#FFF2DE"/>
+    <path d="M458 179v-4m3 4v-7" stroke="#D7902D" stroke-linecap="round" stroke-width="1.5"/>
+
+    <rect x="481" y="157" width="78" height="48" rx="7" fill="#fff"/>
+    <rect x="492" y="167" width="31" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="492" y="179" width="35" height="11" rx="4" fill="#174B39"/>
+    <circle cx="546" cy="177" r="6" fill="#EAF3E7"/>
+    <path d="m543 178 2 2 4-5" stroke="#4F9862" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+
+    <rect x="567" y="157" width="83" height="48" rx="7" fill="#fff"/>
+    <rect x="578" y="167" width="34" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="578" y="179" width="31" height="11" rx="4" fill="#174B39"/>
+    <circle cx="637" cy="177" r="6" fill="#FFF2DE"/>
+    <path d="M634 177h6m-3-3v6" stroke="#D7902D" stroke-linecap="round" stroke-width="1.5"/>
+
+    <rect x="309" y="216" width="213" height="93" rx="8" fill="#fff"/>
+    <text x="321" y="233" fill="#183B2E" font-family="Arial, sans-serif" font-size="8" font-weight="700">Activite des inscriptions</text>
+    <path d="M324 285h183M324 266h183M324 247h183" stroke="#EDF1ED" stroke-width="1"/>
+    <path d="m326 278 31-13 28 6 29-20 27 9 28-17 35 6" stroke="#398454" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <circle cx="469" cy="243" r="3" fill="#E9A03E"/>
+
+    <rect x="530" y="216" width="120" height="93" rx="8" fill="#fff"/>
+    <text x="541" y="233" fill="#183B2E" font-family="Arial, sans-serif" font-size="8" font-weight="700">Repartition</text>
+    <circle cx="570" cy="270" r="21" stroke="#E7EEE8" stroke-width="9"/>
+    <path d="M570 249a21 21 0 0 1 18 32" stroke="#E9A03E" stroke-linecap="round" stroke-width="9"/>
+    <path d="M570 249a21 21 0 0 0-18 10" stroke="#398454" stroke-linecap="round" stroke-width="9"/>
+    <rect x="603" y="258" width="34" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="603" y="270" width="28" height="5" rx="2.5" fill="#D5DED7"/>
+    <rect x="603" y="282" width="31" height="5" rx="2.5" fill="#D5DED7"/>
+
+    <rect x="309" y="320" width="341" height="52" rx="8" fill="#fff"/>
+    <rect x="322" y="332" width="54" height="5" rx="2.5" fill="#AAB8AC"/>
+    <rect x="322" y="345" width="84" height="6" rx="3" fill="#E6ECE7"/>
+    <rect x="441" y="345" width="59" height="6" rx="3" fill="#E6ECE7"/>
+    <rect x="529" y="342" width="45" height="15" rx="7.5" fill="#EAF3E7"/>
+    <rect x="584" y="342" width="51" height="15" rx="7.5" fill="#FFF2DE"/>
+    <path d="M145 401h556l42 27c6 4 3 12-5 12H108c-8 0-11-8-5-12l42-27Z" fill="#D9E3DA" stroke="#9EAEA1" stroke-width="2"/>
+    <path d="M355 405h136l-13 9h-110l-13-9Z" fill="#B7C5B9"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="30" y="194" width="225" height="290" rx="24" fill="#10382C"/>
+    <rect x="42" y="207" width="201" height="264" rx="15" fill="#F6F8F5"/>
+    <rect x="42" y="207" width="201" height="38" rx="15" fill="#174B39"/>
+    <path d="M42 230v-8a15 15 0 0 1 15-15h171a15 15 0 0 1 15 15v8H42Z" fill="#174B39"/>
+    <circle cx="59" cy="226" r="5" fill="#E9A03E"/>
+    <rect x="70" y="223" width="65" height="6" rx="3" fill="#E8F0E9"/>
+    <circle cx="225" cy="226" r="5" fill="#D9E7DC"/>
+    <text x="57" y="267" fill="#183B2E" font-family="Arial, sans-serif" font-size="10" font-weight="700">Mes apprenants</text>
+    <rect x="57" y="278" width="171" height="35" rx="7" fill="#fff"/>
+    <circle cx="72" cy="295" r="8" fill="#EAF3E7"/>
+    <circle cx="72" cy="293" r="2.5" fill="#398454"/>
+    <path d="M67 301c1-4 9-4 10 0" stroke="#398454" stroke-linecap="round" stroke-width="1.5"/>
+    <rect x="86" y="289" width="56" height="5" rx="2.5" fill="#75857A"/>
+    <rect x="86" y="299" width="36" height="4" rx="2" fill="#C5D0C7"/>
+    <circle cx="215" cy="296" r="3" fill="#398454"/>
+    <rect x="57" y="321" width="171" height="35" rx="7" fill="#fff"/>
+    <circle cx="72" cy="338" r="8" fill="#FFF2DE"/>
+    <circle cx="72" cy="336" r="2.5" fill="#D7902D"/>
+    <path d="M67 344c1-4 9-4 10 0" stroke="#D7902D" stroke-linecap="round" stroke-width="1.5"/>
+    <rect x="86" y="332" width="63" height="5" rx="2.5" fill="#75857A"/>
+    <rect x="86" y="342" width="42" height="4" rx="2" fill="#C5D0C7"/>
+    <circle cx="215" cy="339" r="3" fill="#D7902D"/>
+    <rect x="57" y="364" width="171" height="35" rx="7" fill="#fff"/>
+    <circle cx="72" cy="381" r="8" fill="#EAF3E7"/>
+    <circle cx="72" cy="379" r="2.5" fill="#398454"/>
+    <path d="M67 387c1-4 9-4 10 0" stroke="#398454" stroke-linecap="round" stroke-width="1.5"/>
+    <rect x="86" y="375" width="51" height="5" rx="2.5" fill="#75857A"/>
+    <rect x="86" y="385" width="34" height="4" rx="2" fill="#C5D0C7"/>
+    <circle cx="215" cy="382" r="3" fill="#398454"/>
+    <rect x="57" y="416" width="171" height="34" rx="7" fill="#EAF3E7"/>
+    <rect x="73" y="429" width="93" height="7" rx="3.5" fill="#398454"/>
+    <circle cx="205" cy="433" r="5" fill="#398454"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="611" y="249" width="166" height="260" rx="29" fill="#10382C"/>
+    <rect x="621" y="261" width="146" height="236" rx="21" fill="#F6F8F5"/>
+    <rect x="621" y="261" width="146" height="32" rx="21" fill="#174B39"/>
+    <path d="M621 278v-2a15 15 0 0 1 15-15h116a15 15 0 0 1 15 15v2H621Z" fill="#174B39"/>
+    <rect x="669" y="271" width="47" height="5" rx="2.5" fill="#E8F0E9"/>
+    <circle cx="635" cy="273" r="3.5" fill="#E9A03E"/>
+    <text x="635" y="314" fill="#183B2E" font-family="Arial, sans-serif" font-size="9" font-weight="700">Paiements</text>
+    <rect x="634" y="324" width="120" height="47" rx="8" fill="#fff"/>
+    <rect x="644" y="334" width="37" height="4" rx="2" fill="#AAB8AC"/>
+    <rect x="644" y="343" width="58" height="10" rx="4" fill="#174B39"/>
+    <rect x="644" y="359" width="93" height="4" rx="2" fill="#DCE4DD"/>
+    <rect x="634" y="379" width="120" height="47" rx="8" fill="#fff"/>
+    <rect x="644" y="389" width="43" height="4" rx="2" fill="#AAB8AC"/>
+    <rect x="644" y="398" width="47" height="10" rx="4" fill="#174B39"/>
+    <rect x="644" y="414" width="76" height="4" rx="2" fill="#DCE4DD"/>
+    <rect x="634" y="434" width="120" height="44" rx="8" fill="#EAF3E7"/>
+    <path d="m647 456 7 7 13-15" stroke="#398454" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <rect x="675" y="450" width="59" height="5" rx="2.5" fill="#398454"/>
+    <rect x="675" y="460" width="43" height="4" rx="2" fill="#8BAE92"/>
+  </g>
+</svg>

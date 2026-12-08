@@ -1,0 +1,46 @@
+:root {
+    --socle-primary: #004643;
+    --socle-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.footer-socle {
+    margin-top: 4rem;
+    padding: 3.5rem 0 2rem;
+    background: var(--socle-primary);
+    color: rgba(255,255,255,.85);
+}
+
+.footer-socle h6 {
+    color: #fff;
+}
+
+.footer-socle a {
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+}
+
+.footer-socle a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-wordmark {
+    display: inline-block;
+    margin-bottom: .9rem;
+    color: #fff;
+    font-family: var(--socle-font-body);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.65);
+    font-size: .85rem;
+}
