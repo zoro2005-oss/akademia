@@ -522,22 +522,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         @media (max-width: 991.98px) {
             .register-page { grid-template-columns: 1fr; }
-            .register-visual {
-                min-height: 280px;
-                position: relative;
-                padding: 2rem 1.5rem;
-            }
-            .visual-body { margin: 1.5rem 0 .5rem; }
-            .benefits { display: none; }
+            .register-visual { display: none; }
             .register-main { padding: 2rem 1.25rem 3rem; }
             .register-card { padding: 1.5rem; }
         }
 
         @media (max-width: 575.98px) {
-            .register-visual { min-height: 240px; }
-            .visual-lead { display: none; }
-            .visual-title { font-size: 1.75rem; }
-            .visual-foot { display: none; }
             .form-grid { grid-template-columns: 1fr; }
             .field.full { grid-column: auto; }
             .actions { flex-direction: column-reverse; }

@@ -484,10 +484,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         @media (max-width: 991.98px) {
             body.auth-split { grid-template-columns: minmax(0, 1fr); }
-            .auth-split-visual { min-height: auto; position: relative; padding: 2.25rem 1.75rem; }
-            .auth-split-body { margin: 1.75rem 0 .5rem; }
-            .auth-split-points { display: none; }
-            .auth-split-foot { margin-top: 1.5rem; }
+            .auth-split-visual { display: none; }
             .auth-split-form { padding: 2.25rem 1.5rem 3rem; }
             .auth-split-form-inner { padding: 1.5rem; }
         }

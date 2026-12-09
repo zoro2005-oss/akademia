@@ -1126,28 +1126,6 @@
         .hero-visual { max-width: 40rem; justify-self: center; }
       }
       @media (max-width: 767px) {
-        .nav { flex-wrap: wrap; row-gap: .25rem; }
-        .nav-actions { order: 1; margin-left: auto; }
-        .nav-menu-toggle { order: 2; display: grid; }
-        .nav-links {
-          order: 3;
-          display: none;
-          flex: 0 0 100%;
-          align-items: stretch;
-          flex-direction: column;
-          gap: .2rem;
-          overflow: visible;
-          padding: .65rem;
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          border-radius: 1rem;
-          background: rgba(18, 52, 45, 0.62);
-          backdrop-filter: blur(20px) saturate(150%);
-          -webkit-backdrop-filter: blur(20px) saturate(150%);
-          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-        }
-        .nav-links.is-open { display: flex; }
-        .nav-link { padding: .7rem .8rem; border-radius: .7rem; font-size: .8rem; }
-        .nav-link:hover, .nav-link:focus-visible { background: rgba(255, 255, 255, 0.12); text-decoration: none; }
         .feature-grid, .plans-grid, .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .hero { padding-top: 8rem; }
         .why-heading { align-items: flex-start; flex-direction: column; gap: .75rem; }
@@ -1175,6 +1153,73 @@
         .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
         .footer-brand { grid-column: auto; }
       }
+      @media (max-width: 767px) {
+        .nav { flex-wrap: nowrap; }
+        .nav-actions { order: 1; margin-left: auto; }
+        .nav-menu-toggle { order: 2; display: grid; }
+        .nav-links { display: none; }
+      }
+      .mobile-menu { display: none; }
+      @media (max-width: 767px) {
+        .mobile-menu {
+          position: fixed;
+          inset: 0;
+          z-index: 1200;
+          display: block;
+          pointer-events: none;
+        }
+        .mobile-menu-backdrop {
+          position: absolute;
+          inset: 0;
+          background: rgba(6, 20, 18, 0.55);
+          opacity: 0;
+          transition: opacity .3s ease;
+        }
+        .mobile-menu-panel {
+          position: absolute;
+          top: 0;
+          left: 0;
+          display: flex;
+          width: min(20rem, 82vw);
+          height: 100%;
+          flex-direction: column;
+          gap: .35rem;
+          padding: 5.25rem 1.25rem 2rem;
+          overflow-y: auto;
+          border-right: 1px solid rgba(255, 255, 255, 0.16);
+          background: rgba(18, 52, 45, 0.98);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+          transform: translateX(-100%);
+          transition: transform .3s ease;
+        }
+        .mobile-menu.is-open { pointer-events: auto; }
+        .mobile-menu.is-open .mobile-menu-backdrop { opacity: 1; }
+        .mobile-menu.is-open .mobile-menu-panel { transform: translateX(0); }
+        .mobile-menu-link {
+          display: block;
+          padding: .85rem .95rem;
+          border-radius: .7rem;
+          color: var(--primary-foreground);
+          font-size: .95rem;
+          font-weight: 600;
+          text-decoration: none;
+        }
+        .mobile-menu-link:hover, .mobile-menu-link:focus-visible {
+          background: rgba(255, 255, 255, 0.12);
+          text-decoration: none;
+        }
+        .mobile-menu-actions {
+          display: grid;
+          gap: .6rem;
+          margin-top: auto;
+          padding-top: 1.25rem;
+        }
+        .mobile-menu-actions .button { width: 100%; }
+        .mobile-menu-actions .button-ghost { color: #fff; }
+      }
+      @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+        .mobile-menu-backdrop, .mobile-menu-panel { transition: none; }
+      }
     </style>
   </head>
   <body>
@@ -1191,12 +1236,26 @@
           <a class="button button-ghost" href="connexion2.php">Connexion</a>
           <a class="button button-accent" href="inscription2.php">Essai gratuit</a>
         </div>
-        <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </nav>
     </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-backdrop" data-close-menu></div>
+      <aside class="mobile-menu-panel" aria-label="Menu mobile">
+        <a class="mobile-menu-link" href="#features">Fonctionnalités</a>
+        <a class="mobile-menu-link" href="#verification">Vérification</a>
+        <a class="mobile-menu-link" href="#plans">Formules</a>
+        <a class="mobile-menu-link" href="#contact">Contact</a>
+        <div class="mobile-menu-actions">
+          <a class="button button-ghost" href="connexion2.php">Connexion</a>
+          <a class="button button-accent" href="inscription2.php">Essai gratuit</a>
+        </div>
+      </aside>
+    </div>
 
     <main>
       <section class="hero" id="home">
@@ -1575,11 +1634,12 @@
 <script>
   (() => {
     const menuButton = document.getElementById("nav-menu-toggle");
-    const menu = document.getElementById("nav-links");
+    const menu = document.getElementById("mobile-menu");
     const header = document.querySelector(".site-header");
 
     const setMenuOpen = (isOpen, restoreFocus = false) => {
       menu.classList.toggle("is-open", isOpen);
+      menu.setAttribute("aria-hidden", String(!isOpen));
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
       if (restoreFocus) menuButton.focus();
@@ -1594,12 +1654,7 @@
       setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
     menu.addEventListener("click", (event) => {
-      if (event.target.closest("a") && window.innerWidth <= 767) setMenuOpen(false);
-    });
-    document.addEventListener("click", (event) => {
-      if (!header.contains(event.target) && menuButton.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(false);
-      }
+      if (event.target.closest("a") || event.target.closest("[data-close-menu]")) setMenuOpen(false);
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
